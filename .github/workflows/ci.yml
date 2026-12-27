@@ -1,0 +1,33 @@
+name: CI
+
+# The remote control (tui/): rgb_rotary_tui and its end-to-end test (rgb_rotary_tui --dump and --render against
+# rgb_rotary_fake; fetches RTXUI, aglio, glaze and cmake_helpers itself - a checkout next to this one wins locally).
+# The firmware images are not built here.
+
+on:
+    push:
+        branches: [master]
+    pull_request:
+        branches: [master]
+    workflow_dispatch:
+
+jobs:
+    tui:
+        runs-on: ubuntu-latest
+        container:
+            image: archlinux:latest
+        strategy:
+            fail-fast: false
+            matrix:
+                compiler: [clang++, g++]
+        steps:
+            - name: Tools
+              run: pacman -Syu --noconfirm --needed clang gcc cmake ninja git python
+            - uses: actions/checkout@v7
+            # Release with its asserts (-O3, no NDEBUG), tui/CMakeLists.txt's default spelled out
+            - name: Remote control (tui/) and its end-to-end test against the fake ring
+              run: |
+                cmake -S tui -B build-tui -G Ninja -DCMAKE_CXX_COMPILER=${{ matrix.compiler }} -DCMAKE_COMPILE_WARNING_AS_ERROR=ON \
+                  -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE=-O3
+                cmake --build build-tui
+                ctest --test-dir build-tui --output-on-failure -j"$(nproc)"
