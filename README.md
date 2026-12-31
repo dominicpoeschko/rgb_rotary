@@ -5,6 +5,8 @@ Firmware for a 31-LED RGB ring with a rotary encoder, on an ATSAMC21E17A (128 Ki
 
 ## Hardware
 
+The two boards, controller and LED ring: [rgb_rotary_hw](https://github.com/dominicpoeschko/rgb_rotary_hw) (KiCad).
+
 | What | Where |
 | --- | --- |
 | Rotary encoder A/B | PA6, PA7, on the EIC (falling edge of A: one full quadrature cycle per detent), with acceleration |
@@ -275,3 +277,7 @@ The LED driver is shared:
   and the header generated from it was included by nothing.
 - **`.clangd`**, which pointed at `/home/dominic/repos/310_rgb_rotary`, a path that has not
   existed for years.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
