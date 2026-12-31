@@ -273,7 +273,7 @@ The LED driver is shared:
   generator and aglio, none of which exist in the current SDK. The application is all that is
   built now. CAN0 is still configured and received frames are logged, so the transceiver can
   still be checked during bring-up.
-- **`rgb_rotary.idl`.** It held `suntracer_pro` weather types, copied in from another project,
+- **`rgb_rotary.idl`.** It held types copied in from another project,
   and the header generated from it was included by nothing.
 - **`.clangd`**, which pointed at `/home/dominic/repos/310_rgb_rotary`, a path that has not
   existed for years.
